@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Longevity" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="icon" href="./icon-192.png" />
+    <title>Longevity</title>
+    <script type="module" crossorigin src="./assets/index-BoerGx2g.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-Bn3-y4Wr.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Inu354qD.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // White-screen rescue: if the app has not drawn anything after 10 s (script failed to load or crashed),
+      // show a message and a button that clears the stored copy of the app and reloads. Data in IndexedDB stays.
+      window.lgvReset = function () {
+        var done = function () { location.reload() }
+        var steps = []
+        if (navigator.serviceWorker) steps.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister() })) }))
+        if (window.caches) steps.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k) })) }))
+        Promise.all(steps).then(done, done)
+      }
+      window.lgvRescue = function (why) {
+        var root = document.getElementById('root')
+        if (!root || root.childElementCount) return
+        root.innerHTML = '<div style="font-family:-apple-system,sans-serif;padding:32px 20px;max-width:420px;margin:auto">' +
+          '<h2 style="margin:0 0 8px">App chưa mở được</h2><p style="color:#555">Bấm nút dưới để tải lại bản mới. Số liệu đã lưu trong máy không mất.</p>' +
+          '<button onclick="lgvReset()" style="font-size:17px;padding:12px 18px;border-radius:12px;border:0;background:#2f9e77;color:#fff">Tải lại app</button>' +
+          '<p style="color:#999;font-size:12px;margin-top:16px;word-break:break-word">' + String(why || '').replace(/</g, '&lt;').slice(0, 300) + '</p></div>'
+      }
+      window.addEventListener('error', function (e) { setTimeout(function () { window.lgvRescue(e && (e.message || (e.target && e.target.src))) }, 1500) }, true)
+      setTimeout(function () { window.lgvRescue('quá 10 giây chưa tải xong') }, 10000)
+    </script>
+  </body>
+</html>
