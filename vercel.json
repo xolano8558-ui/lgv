@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/garmin.py": { "maxDuration": 60 },
+    "api/push.py": { "maxDuration": 30 },
+    "api/brief.py": { "maxDuration": 10 }
+  }
+}
